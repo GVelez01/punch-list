@@ -5,7 +5,6 @@ Updated December 2026.
 ## Now
 
 - **Backlog as one list.** One backlog in working order across all clients, with a client column that filters on click.
-- **One sprint page for every role.** Everyone sees the same sprint page.
 - **Team map by week.** The team map becomes a weekly view with one row per person, showing open requests this week and next week by client. The t-shirt size gives a rough load hint, and there are no hours.
 - **Project pages.** A page per project with a timeline, planned hours per phase and client inputs.
 
@@ -25,6 +24,7 @@ Updated December 2026.
 
 ## Recently shipped
 
+- One sprint page for every role: everyone sees the same sprint page (December 2026).
 - Sprint picker: plan into this week or the next three (December 2026).
 - Anyone can set who is working on a request (December 2026).
 - Your own section order on the page (December 2026).
