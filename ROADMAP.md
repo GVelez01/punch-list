@@ -6,6 +6,7 @@ Updated December 2026.
 
 - **Backlog as one list.** One backlog in working order across all clients, with a client column that filters on click.
 - **One sprint page for every role.** Everyone sees the same sprint page.
+- **Team map by week.** The team map becomes a weekly view with one row per person, showing open requests this week and next week by client. The t-shirt size gives a rough load hint, and there are no hours.
 - **Project pages.** A page per project with a timeline, planned hours per phase and client inputs.
 
 ## Next
@@ -15,7 +16,7 @@ Updated December 2026.
 
 ## Later
 
-- Capacity per sprint: planned hours against available hours.
+- Hours planned against hours available per sprint.
 - Group by and show fields in the View panel.
 - A simpler owner view.
 - Live chat status on the team map.
