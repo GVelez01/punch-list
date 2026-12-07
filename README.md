@@ -12,6 +12,14 @@ A work-intake and prioritization tool for a small digital publishing agency team
 
 Requests to the production team (web development, design, video) arrived through email, Slack, calls and a project tracker. Each channel had its own idea of what came first, asks made in a meeting were easy to lose, and project managers could not see where their requests stood without asking.
 
+## Why not Jira or ClickUp?
+
+Those tools are built for teams that already work inside them. This team's asks start in email, Slack and calls, and many never became a ticket. Punch List is built around three differences:
+
+- **Sprints in one click.** No board setup and no fields to fill in. Each team gets this week's sprint card, and one click plans a request into this week or one of the next three. Every role sees the same sprint page.
+- **Nothing gets lost.** A scheduled intake job reads email, Slack and meeting notes, and an AI step flags the asks that never became a request and drafts the brief. A person confirms before anything enters the list. A daily digest then flags late work and rows that need a decision.
+- **An emoji files a request.** The owner reacts to any Slack message with a custom emoji, and the next intake run turns that message into a request with a link back to the thread.
+
 ## What Punch List does
 
 - **One ranked list.** Every request lives in one list with an urgency (FIRE, High, Normal, Low), a due date, a client, a size and the person working on it now.
