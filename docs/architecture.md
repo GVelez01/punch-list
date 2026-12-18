@@ -10,17 +10,18 @@ flowchart LR
   end
 
   subgraph App["Web app"]
-    PX[Node proxy: Google sign-in, health checks]
+    PX[Node proxy: Google sign-in, health checks, Slack app]
     W[Custom widget, vanilla JS]
     CV[Client page]
   end
 
   G[(Grist: tables, formulas, access rules)]
 
+  S[Slack: Create ticket shortcut, FIRE alerts, DMs]
+
   subgraph Jobs["Scheduled jobs (Python)"]
     IN[Intake: email, Slack, meeting notes]
     DG[Daily digest]
-    AL[FIRE alerts]
   end
 
   O --> PX
@@ -33,7 +34,7 @@ flowchart LR
   PX <--> G
   IN --> G
   G --> DG
-  G --> AL
+  S <--> PX
 ```
 
 ## Data
@@ -56,6 +57,15 @@ One static HTML, CSS and JavaScript bundle loaded as a Grist custom widget. No f
 ## Intake
 
 A weekday job reads new email, Slack mentions and meeting notes. Candidate asks go to a review store first; a request enters the shared list only when a person confirms it. A Slack emoji reaction is a shortcut that files a request directly.
+
+## Slack app
+
+The proxy also serves a Slack app on one signed endpoint.
+
+- **Create ticket.** A message shortcut opens a form filled from the message. The proxy opens a loading form first, inside Slack's three-second window, then reads Grist and fills it in. Create writes one request with a link back to the message, using the same filing rules as the intake job (a shared fixture file keeps the Node and Python rules in step).
+- **FIRE alerts.** A timer on one leader worker posts each new FIRE to the team channel with the responsible person mentioned and an Acknowledge button. Only that person or the owner can acknowledge. Unacknowledged FIREs re-ping on a working-hours clock (Monday to Friday, 8 AM to 6 PM Eastern) and escalate to the owner.
+- **Direct messages.** Mentions in comments, and each hand-off (assigned, ready for QA, edits needed, blocked, done), send one DM to the person who acts next. Quiet hours, an opt-out list and a flood guard apply.
+- **Safety.** Every request is checked against the signing secret and a five-minute clock. Every message is claimed with an atomic lock so two workers never send it twice. Each feature ships in dry run behind its own switch.
 
 ## Quality gate
 
